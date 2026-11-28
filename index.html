@@ -1,0 +1,3024 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guide de Révision — DS Django (L3 MIAGE)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #05060a;
+      --bg-elevated: rgba(255, 255, 255, 0.032);
+      --bg-elevated-hover: rgba(255, 255, 255, 0.055);
+      --bg-subtle: rgba(255, 255, 255, 0.045);
+      --bg-glass: rgba(11, 13, 21, 0.72);
+      --text: #f4f6fb;
+      --text-secondary: #a1abc2;
+      --text-muted: #6b768f;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --rim-light: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      --dot-color: rgba(255, 255, 255, 0.055);
+      --accent: #818cf8;
+      --accent-solid: #6366f1;
+      --accent-soft: rgba(99, 102, 241, 0.14);
+      --accent-border: rgba(129, 140, 248, 0.32);
+      --violet: #a78bfa;
+      --emerald: #34d399;
+      --emerald-soft: rgba(16, 185, 129, 0.13);
+      --emerald-border: rgba(52, 211, 153, 0.34);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.13);
+      --amber-border: rgba(251, 191, 36, 0.34);
+      --spotlight: rgba(129, 140, 248, 0.12);
+      --h1-grad: linear-gradient(180deg, #ffffff 10%, #a5b4fc 100%);
+      --code-bg: #0a0c14;
+      --code-header: #101320;
+      --code-border: rgba(255, 255, 255, 0.09);
+      --code-text: #c0caf5;
+      --shadow-card: 0 18px 45px -18px rgba(0, 0, 0, 0.65);
+      --shadow-float: 0 20px 50px -12px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f5f5f7;
+      --bg-elevated: rgba(255, 255, 255, 0.78);
+      --bg-elevated-hover: rgba(255, 255, 255, 0.96);
+      --bg-subtle: rgba(15, 23, 42, 0.04);
+      --bg-glass: rgba(255, 255, 255, 0.76);
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --rim-light: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --dot-color: rgba(15, 23, 42, 0.06);
+      --accent: #4f46e5;
+      --accent-solid: #4f46e5;
+      --accent-soft: rgba(79, 70, 229, 0.09);
+      --accent-border: rgba(79, 70, 229, 0.25);
+      --violet: #7c3aed;
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.09);
+      --emerald-border: rgba(5, 150, 105, 0.28);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.1);
+      --amber-border: rgba(217, 119, 6, 0.28);
+      --spotlight: rgba(79, 70, 229, 0.08);
+      --h1-grad: linear-gradient(180deg, #0f172a 15%, #4338ca 100%);
+      --code-bg: #0f111a;
+      --code-header: #161926;
+      --code-border: rgba(15, 23, 42, 0.18);
+      --code-text: #e2e8f0;
+      --shadow-card: 0 12px 32px -12px rgba(15, 23, 42, 0.09);
+      --shadow-float: 0 16px 40px -12px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(15, 23, 42, 0.07);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 96px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      transition: background-color 0.28s ease, color 0.28s ease;
+    }
+
+    /* Ambient Aurora + Radial Dot-Grid Backdrop */
+    .ambient-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .aurora-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.42;
+      animation: auroraFloat 18s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    html[data-theme="light"] .aurora-orb {
+      opacity: 0.24;
+    }
+
+    .orb-1 {
+      width: 560px;
+      height: 440px;
+      top: -160px;
+      left: -80px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.55), transparent 70%);
+    }
+
+    .orb-2 {
+      width: 520px;
+      height: 420px;
+      top: -120px;
+      right: -100px;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.48), transparent 70%);
+      animation-delay: -6s;
+    }
+
+    .orb-3 {
+      width: 480px;
+      height: 400px;
+      bottom: -160px;
+      left: 35%;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.35), transparent 70%);
+      animation-delay: -11s;
+    }
+
+    @keyframes auroraFloat {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(28px, 18px, 0) scale(1.06); }
+      100% { transform: translate3d(-20px, 28px, 0) scale(0.96); }
+    }
+
+    /* Ultra-thin glowing top progress line */
+    .read-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-solid), var(--violet), var(--emerald));
+      box-shadow: 0 0 12px var(--accent);
+      z-index: 120;
+      transition: width 0.08s linear;
+    }
+
+    /* Floating Glass Island Navbar */
+    .nav-shell {
+      position: sticky;
+      top: 14px;
+      z-index: 80;
+      padding: 0 20px;
+      pointer-events: none;
+    }
+
+    .navbar {
+      pointer-events: auto;
+      max-width: 960px;
+      margin: 0 auto;
+      height: 54px;
+      padding: 6px 10px 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-glass);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-float), var(--rim-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 13.5px;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-solid), var(--violet));
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 18px rgba(99, 102, 241, 0.45);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      background: var(--bg-subtle);
+    }
+
+    .nav-links a.active {
+      color: var(--text);
+      background: var(--accent-soft);
+      box-shadow: inset 0 0 0 1px var(--accent-border);
+    }
+
+    .theme-btn {
+      appearance: none;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--bg-elevated-hover);
+    }
+
+    /* Main Container */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 24px 110px;
+    }
+
+    /* Glass & Spotlight Surfaces */
+    .glass-card {
+      position: relative;
+      background: var(--bg-elevated);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card), var(--rim-light);
+      overflow: hidden;
+      transition: border-color 0.25s var(--ease-out-expo), transform 0.25s var(--ease-out-expo), background-color 0.25s ease;
+    }
+
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(420px circle at var(--mx, -500px) var(--my, -500px), var(--spotlight), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+
+    .spotlight-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Hero Bento Grid */
+    .hero-bento {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 18px;
+      margin-top: 12px;
+      align-items: stretch;
+    }
+
+    .hero-main {
+      padding: 36px 34px;
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 26px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+      animation: pulseRing 2.2s infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65); }
+      70% { box-shadow: 0 0 0 7px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+
+    .hero-main h1 {
+      margin: 16px 0 14px;
+      font-family: var(--font-display);
+      font-size: clamp(30px, 3.8vw, 46px);
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+      font-weight: 800;
+      background: var(--h1-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-main p {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 15.5px;
+      max-width: 560px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .cta-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, var(--accent-solid), var(--violet));
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 13.5px;
+      text-decoration: none;
+      box-shadow: 0 8px 24px -6px rgba(99, 102, 241, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 0.2s var(--ease-out-expo), box-shadow 0.2s ease;
+    }
+
+    .cta-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px -6px rgba(99, 102, 241, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .cta-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 500;
+      font-size: 13.5px;
+      text-decoration: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .cta-secondary:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-elevated-hover);
+    }
+
+    /* Bento Dashboard Right Column */
+    .hero-dashboard {
+      display: grid;
+      grid-template-rows: 1fr auto;
+      gap: 14px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .kpi-tile {
+      padding: 18px 14px;
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      display: grid;
+      place-items: center;
+    }
+
+    .ring-svg {
+      width: 68px;
+      height: 68px;
+      transform: rotate(-90deg);
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: var(--border);
+      stroke-width: 5.5;
+    }
+
+    .ring-fg {
+      fill: none;
+      stroke-width: 5.5;
+      stroke-linecap: round;
+      stroke-dasharray: 175.93;
+      stroke-dashoffset: 175.93;
+      transition: stroke-dashoffset 0.55s var(--ease-out-expo);
+    }
+
+    .ring-fg.indigo { stroke: var(--accent); filter: drop-shadow(0 0 6px rgba(99, 102, 241, 0.45)); }
+    .ring-fg.emerald { stroke: var(--emerald); filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.45)); }
+    .ring-fg.violet { stroke: var(--violet); filter: drop-shadow(0 0 6px rgba(167, 139, 250, 0.45)); }
+
+    .ring-val {
+      position: absolute;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      line-height: 1.3;
+    }
+
+    /* Timer Bento Tile */
+    .timer-tile {
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .timer-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .timer-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--amber);
+      display: grid;
+      place-items: center;
+    }
+
+    .timer-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .timer-live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text-muted);
+    }
+
+    .timer-tile.running .timer-live-dot {
+      background: var(--emerald);
+      animation: pulseRing 1.6s infinite;
+    }
+
+    .timer-display {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .timer-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-elevated-hover);
+    }
+
+    .btn-accent {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-solid);
+      border-color: var(--accent-solid);
+      color: #ffffff;
+    }
+
+    /* Sections & Reveal */
+    .section {
+      padding-top: 72px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.65s var(--ease-out-expo), transform 0.65s var(--ease-out-expo);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .section h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(22px, 2.5vw, 28px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .section-desc {
+      margin: 6px 0 0;
+      color: var(--text-secondary);
+      font-size: 14.5px;
+      max-width: 680px;
+    }
+
+    h3 {
+      margin: 30px 0 12px;
+      font-family: var(--font-display);
+      font-size: 17.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h4 {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    p { margin: 0 0 12px; }
+
+    code:not([class*="language-"]) {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: var(--accent);
+    }
+
+    /* Badges */
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+    }
+
+    .badge-accent {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .badge-emerald {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: var(--emerald);
+    }
+
+    /* Resources */
+    .progress-banner {
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .progress-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    .progress-track {
+      height: 6px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-solid), var(--emerald));
+      border-radius: var(--radius-pill);
+      transition: width 0.35s var(--ease-out-expo);
+    }
+
+    .priority-group { margin-bottom: 28px; }
+
+    .priority-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .resource-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    .resource-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 18px;
+    }
+
+    .resource-item:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-elevated-hover);
+    }
+
+    .resource-item.is-done {
+      opacity: 0.65;
+    }
+
+    .resource-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .check-input {
+      appearance: none;
+      width: 19px;
+      height: 19px;
+      margin-top: 2px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-subtle);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+
+    .check-input:checked {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.45);
+    }
+
+    .check-input:checked::after {
+      content: "";
+      width: 5px;
+      height: 9px;
+      border: solid #042f2e;
+      border-width: 0 2.2px 2.2px 0;
+      transform: rotate(45deg) translate(-0.5px, -0.5px);
+    }
+
+    .resource-title {
+      font-weight: 600;
+      font-size: 14.5px;
+      color: var(--text);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .resource-item.is-done .resource-title-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .resource-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+
+    .btn-link:hover {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .p3-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+
+    .p3-card {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .p3-card:hover {
+      border-color: var(--accent-border);
+      transform: translateY(-2px);
+    }
+
+    .p3-card-title { font-size: 14px; font-weight: 600; }
+    .p3-card-sub { font-size: 12.5px; color: var(--text-secondary); margin-top: 4px; }
+    .p3-card-foot { font-size: 12px; font-weight: 600; color: var(--accent); display: inline-flex; align-items: center; gap: 4px; }
+
+    /* Segmented Course Workspace Controls */
+    .workspace-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 22px;
+      margin-bottom: 24px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 15px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .seg-btn:hover { color: var(--text); }
+
+    .seg-btn.active {
+      background: linear-gradient(135deg, var(--accent-solid), var(--violet));
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+    }
+
+    .course-panel {
+      animation: fadeSlide 0.3s var(--ease-out-expo);
+    }
+
+    .course-panel[hidden] {
+      display: none !important;
+    }
+
+    .module-divider {
+      margin-top: 48px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Grids & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 16px;
+      margin: 14px 0;
+    }
+
+    .pad-card { padding: 22px; }
+
+    /* Callout */
+    .callout {
+      display: flex;
+      gap: 14px;
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      margin: 18px 0;
+      font-size: 14px;
+    }
+
+    .callout-icon { color: var(--accent); flex-shrink: 0; margin-top: 2px; }
+    .callout ul { margin: 8px 0 0; padding-left: 18px; }
+    .callout li { margin-bottom: 4px; }
+
+    /* macOS / Raycast Code Windows */
+    .code-card {
+      margin: 14px 0 18px;
+      border-radius: var(--radius-md);
+      background: var(--code-bg);
+      border: 1px solid var(--code-border);
+      overflow: hidden;
+      box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.6);
+      transition: border-color 0.2s ease;
+    }
+
+    .code-card:hover {
+      border-color: var(--accent-border);
+    }
+
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: var(--code-header);
+      border-bottom: 1px solid var(--code-border);
+    }
+
+    .code-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .win-dots {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .win-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      opacity: 0.85;
+    }
+
+    .dot-r { background: #ff5f57; }
+    .dot-y { background: #febc2e; }
+    .dot-g { background: #28c840; }
+
+    .code-file {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #9aa5ce;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .copy-btn {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #c0caf5;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.16s ease;
+    }
+
+    .copy-btn:hover { background: rgba(255, 255, 255, 0.11); color: #ffffff; }
+    .copy-btn.copied { border-color: rgba(52, 211, 153, 0.45); color: #34d399; background: rgba(52, 211, 153, 0.12); }
+
+    .code-card pre {
+      margin: 0;
+      padding: 16px 18px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--code-text);
+      tab-size: 4;
+    }
+
+    /* Tokyo Night Syntax Palette */
+    .tok-kw { color: #bb9af7; font-weight: 500; }
+    .tok-str { color: #9ece6a; }
+    .tok-com { color: #565f89; font-style: italic; }
+    .tok-num { color: #ff9e64; }
+    .tok-cls { color: #7dcfff; }
+    .tok-blank {
+      color: #fbbf24;
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      padding: 0 5px;
+      border-radius: 5px;
+      font-weight: 600;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      margin: 14px 0 22px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    /* Lookups & DRF Flow */
+    .lookup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+      margin: 12px 0 22px;
+    }
+
+    .lookup-card {
+      padding: 14px 16px;
+      font-size: 13px;
+    }
+
+    .lookup-card code { display: inline-block; margin-bottom: 6px; font-weight: 600; }
+
+    .steps-flow {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin: 14px 0 26px;
+    }
+
+    .step-node { padding: 16px 18px; }
+    .step-num { font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--accent); margin-bottom: 5px; }
+    .step-title { font-family: var(--font-display); font-weight: 700; font-size: 14.5px; margin-bottom: 4px; }
+    .step-desc { font-size: 12.5px; color: var(--text-secondary); }
+
+    /* DS Blanc Floating HUD */
+    .ds-hud {
+      position: sticky;
+      top: 78px;
+      z-index: 40;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      background: var(--bg-glass);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-float), var(--rim-light);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ds-hud-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .score-value {
+      font-family: var(--font-mono);
+      padding: 3px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      color: var(--emerald);
+    }
+
+    .hud-score-track {
+      height: 5px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+
+    .hud-score-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-solid), var(--emerald));
+      border-radius: var(--radius-pill);
+      transition: width 0.35s var(--ease-out-expo);
+    }
+
+    .ds-hud-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .filter-pill:hover { color: var(--text); border-color: var(--border-strong); }
+    .filter-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .toolbar-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .ds-part-title {
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      font-weight: 700;
+      margin: 28px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .q-card {
+      padding: 20px 22px;
+      margin-bottom: 14px;
+    }
+
+    .q-card.is-validated {
+      border-color: var(--emerald-border);
+      box-shadow: 0 0 28px -12px rgba(16, 185, 129, 0.4), var(--rim-light);
+    }
+
+    .q-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .q-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .q-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .grade-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      transition: all 0.18s ease;
+    }
+
+    .grade-label:has(input:checked) {
+      border-color: var(--emerald-border);
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+
+    .q-prompt { font-size: 14px; color: var(--text-secondary); margin-bottom: 10px; }
+
+    .q-answer {
+      margin-top: 12px;
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--emerald-border);
+      background: var(--emerald-soft);
+      font-size: 13.5px;
+      display: none;
+      animation: fadeSlide 0.2s var(--ease-out-expo);
+    }
+
+    .q-answer.open { display: block; }
+
+    .q-answer-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--emerald);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Plan 3h Bento */
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .plan-card {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .plan-card.is-done {
+      border-color: var(--emerald-border);
+      box-shadow: 0 0 28px -12px rgba(16, 185, 129, 0.4), var(--rim-light);
+    }
+
+    .plan-top { display: flex; align-items: center; justify-content: space-between; }
+
+    .plan-title {
+      font-family: var(--font-display);
+      font-size: 16.5px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .plan-desc { font-size: 13.5px; color: var(--text-secondary); margin: 0; }
+
+    footer {
+      margin-top: 72px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 900px) {
+      .hero-bento { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .nav-shell { top: 8px; padding: 0 12px; }
+      .navbar { padding: 6px 8px 6px 12px; }
+      .brand span:last-child { display: none; }
+      .container { padding: 18px 16px 80px; }
+      .hero-main { padding: 24px 20px; }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .resource-item { flex-direction: column; align-items: flex-start; }
+      .ds-hud { position: static; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      .ambient-backdrop, .nav-shell, .read-progress, .copy-btn, .ds-hud .toolbar-actions, .ds-hud .filter-pills, .q-controls button, .timer-tile {
+        display: none !important;
+      }
+      .course-panel[hidden] { display: block !important; }
+      .q-answer { display: block !important; break-inside: avoid; }
+      .glass-card, .code-card, .q-card, .plan-card {
+        break-inside: avoid;
+        box-shadow: none;
+        background: #ffffff;
+        color: #000000;
+        border-color: #cbd5e1;
+      }
+      body { background: #ffffff; color: #000000; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+  </div>
+  <div class="read-progress" id="readProgress"></div>
+
+  <div class="nav-shell">
+    <header class="navbar">
+      <a class="brand" href="#top">
+        <span class="brand-mark">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </span>
+        <span>DS Django</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigation rapide">
+        <a href="#ressources">Ressources</a>
+        <a href="#cours">Cours</a>
+        <a href="#ds-blanc">DS Blanc</a>
+        <a href="#plan">Plan 3h</a>
+      </nav>
+
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Basculer le thème">
+        <svg id="iconSun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg id="iconMoon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span id="themeLabel">Clair</span>
+      </button>
+    </header>
+  </div>
+
+  <main class="container" id="top">
+    <!-- BENTO HERO -->
+    <section class="hero-bento">
+      <div class="glass-card spotlight-card hero-main">
+        <div>
+          <span class="eyebrow">
+            <span class="pulse-dot"></span>
+            L3 MIAGE · Programme 2026 · M. Denis Dupont
+          </span>
+          <h1>Guide de Révision — DS Django</h1>
+          <p>
+            Tout le nécessaire pour maîtriser les 3 blocs confirmés par le prof pour lundi :
+            <strong>Modèles</strong> (<code>ForeignKey</code>, <code>ManyToManyField</code>),
+            <strong>ORM</strong> (requêtes, relations directes &amp; inverses, ET/OU) et
+            <strong>API REST Framework</strong> (<code>ModelSerializer</code>, <code>APIView</code> et vues génériques).
+          </p>
+        </div>
+
+        <div class="hero-ctas">
+          <a class="cta-primary" href="#ds-blanc">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Commencer le DS Blanc (20 pts)
+          </a>
+          <a class="cta-secondary" href="#ressources">
+            Voir les 9 fiches prioritaires
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-dashboard">
+        <div class="kpi-grid">
+          <div class="glass-card spotlight-card kpi-tile">
+            <div class="ring-wrap">
+              <svg class="ring-svg" viewBox="0 0 68 68">
+                <circle class="ring-bg" cx="34" cy="34" r="28"></circle>
+                <circle class="ring-fg indigo" id="ringDocs" cx="34" cy="34" r="28"></circle>
+              </svg>
+              <span class="ring-val" id="kpiDocs">0/9</span>
+            </div>
+            <span class="kpi-label">Docs prioritaires</span>
+          </div>
+
+          <div class="glass-card spotlight-card kpi-tile">
+            <div class="ring-wrap">
+              <svg class="ring-svg" viewBox="0 0 68 68">
+                <circle class="ring-bg" cx="34" cy="34" r="28"></circle>
+                <circle class="ring-fg emerald" id="ringScore" cx="34" cy="34" r="28"></circle>
+              </svg>
+              <span class="ring-val" id="kpiScore">0/20</span>
+            </div>
+            <span class="kpi-label">Score DS Blanc</span>
+          </div>
+
+          <div class="glass-card spotlight-card kpi-tile">
+            <div class="ring-wrap">
+              <svg class="ring-svg" viewBox="0 0 68 68">
+                <circle class="ring-bg" cx="34" cy="34" r="28"></circle>
+                <circle class="ring-fg violet" id="ringPlan" cx="34" cy="34" r="28"></circle>
+              </svg>
+              <span class="ring-val" id="kpiPlan">0/3</span>
+            </div>
+            <span class="kpi-label">Plan 3h</span>
+          </div>
+        </div>
+
+        <div class="glass-card spotlight-card timer-tile" id="timerTile">
+          <div class="timer-left">
+            <div class="timer-badge">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <div class="timer-title">
+                <span class="timer-live-dot"></span>
+                Minuteur DS (30 min)
+              </div>
+              <div class="timer-display" id="timerDisplay">30:00</div>
+            </div>
+          </div>
+          <div class="timer-controls">
+            <button class="btn btn-accent" id="timerStartPause" type="button">Démarrer</button>
+            <button class="btn" id="timerReset" type="button">Reset</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1 : RESSOURCES -->
+    <section class="section reveal" id="ressources">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">01 · Feuille de route 2026</span>
+          <h2>Les fichiers du cours à réviser en priorité</h2>
+          <p class="section-desc">
+            Pas besoin de lire tout le blog (beaucoup d'articles portent sur JS/Fetch/DOM ou les formulaires HTML). Coche chaque document au fur et à mesure.
+          </p>
+        </div>
+      </div>
+
+      <div class="glass-card progress-banner">
+        <div class="progress-top">
+          <span>Progression des documents prioritaires (Priorité 1 &amp; 2)</span>
+          <span id="resCounter" style="font-family: var(--font-mono); font-weight: 600;">0 / 9 complétés</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="resProgressFill"></div>
+        </div>
+      </div>
+
+      <!-- Priorité 1 -->
+      <div class="priority-group">
+        <div class="priority-label">
+          <span class="badge badge-accent">Priorité 1</span>
+          <span>Fiches synthétiques &amp; bilans — à lire en premier</span>
+        </div>
+        <div class="resource-list">
+          <div class="glass-card spotlight-card resource-item" data-res-id="p1-fk">
+            <div class="resource-left">
+              <input class="check-input res-check" type="checkbox" id="chk-p1-fk" />
+              <div class="resource-meta">
+                <label class="resource-title" for="chk-p1-fk">
+                  <span class="resource-title-text">Fiche mémo : ORM en action — ForeignKey</span>
+                  <span class="badge">ORM · FK</span>
+                </label>
+                <div class="resource-sub">Modèles Auteur / Livre, <code>on_delete</code>, <code>related_name</code> vs <code>related_query_name</code>, requêtes inverses.</div>
+              </div>
+            </div>
+            <a class="btn-link" href="https://docs.google.com/document/d/1ew4veR7WVJhwOEm6_nOGLbIERe311xQ56cqprl_Dxhs/edit?usp=sharing" target="_blank" rel="noopener noreferrer">
+              Google Doc
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+
+          <div class="glass-card spotlight-card resource-item" data-res-id="p1-m2m">
+            <div class="resource-left">
+              <input class="check-input res-check" type="checkbox" id="chk-p1-m2m" />
+              <div class="resource-meta">
+                <label class="resource-title" for="chk-p1-m2m">
+                  <span class="resource-title-text">Fiche mémo : ORM en action — Many-to-many</span>
+                  <span class="badge">ORM · M2M</span>
+                </label>
+                <div class="resource-sub">Modèles Pizza / Ingrédient, <code>.add()</code>, traverser la relation, <code>distinct()</code>, combinaisons ET / OU.</div>
+              </div>
+            </div>
+            <a class="btn-link" href="https://docs.google.com/document/d/1DvbpF2H8SSp0HgGQBLSe_Jd4qcujLjBPE6rVHY2VMJA/edit?usp=sharing" target="_blank" rel="noopener noreferrer">
+              Google Doc
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+
+          <div class="glass-card spotlight-card resource-item" data-res-id="p1-apiview">
+            <div class="resource-left">
+              <input class="check-input res-check" type="checkbox" id="chk-p1-apiview" />
+              <div class="resource-meta">
+                <label class="resource-title" for="chk-p1-apiview">
+                  <span class="resource-title-text">API Django : de APIView aux vues génériques</span>
+                  <span class="badge">API · DRF</span>
+                </label>
+                <div class="resource-sub">Passage progressif : <code>JsonResponse</code> → <code>ModelSerializer</code> → <code>APIView</code> → <code>RetrieveAPIView</code> &amp; <code>ListAPIView</code> + <code>lookup_field</code>.</div>
+              </div>
+            </div>
+            <a class="btn-link" href="https://docs.google.com/document/d/1qOVxI5dIHXHJPgbHYv7JqsitoH-NZoq5nLvp-NRs2Tg/edit?usp=sharing" target="_blank" rel="noopener noreferrer">
+              Google Doc
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+
+          <div class="glass-card spotlight-card resource-item" data-res-id="p1-bilan">
+            <div class="resource-left">
+              <input class="check-input res-check" type="checkbox" id="chk-p1-bilan" />
+              <div class="resource-meta">
+                <label class="resource-title" for="chk-p1-bilan">
+                  <span class="resource-title-text">Faire le point sur Django REST Framework (Bilan DS)</span>
+                  <span class="badge">API · Bilan</span>
+                </label>
+                <div class="resource-sub">Multi-modèles, <code>SerializerMethodField</code>, <code>annotate(Sum(...))</code>, <code>prefetch_related</code>, <code>kwargs</code> vs <code>query_params</code>.</div>
+              </div>
+            </div>
+            <a class="btn-link" href="https://docs.google.com/document/d/1xok4-uc9PqxltsbSn8vSHxEMFnPnR3zNL2wE4RI22zM/edit?usp=sharing" target="_blank" rel="noopener noreferrer">
+              Google Doc
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Priorité 2 -->
+      <div class="priority-group">
+        <div class="priority-label">
+          <span class="badge badge-emerald">Priorité 2</span>
+          <span>Vrais entraînements DS, QCM &amp; TD du prof — à faire absolument</span>
+        </div>
+        <div class="resource-list">
+          <div class="glass-card spotlight-card resource-item" data-res-id="p2-ds-fk">
+            <div class="resource-left">
+              <input class="check-input res-check" type="checkbox" id="chk-p2-ds-fk" />
+              <div class="resource-meta">
+                <label class="resource-title" for="chk-p2-ds-fk">
+                  <span class="resource-title-text">DS — Django ORM : modèles et relation ForeignKey</span>
+                  <span class="badge">30 min · Corrigé</span>
+                </label>
+                <div class="resource-sub">10 questions à trous sur Auteur &amp; Livre avec le corrigé complet en fin de doc.</div>
+              </div>
+            </div>
+            <a class="btn-link" href="https://docs.google.com/document/d/1JDcBQLjpA7MNPokX66mOtnnpzYK7of8J6aAUs32XKDE/edit?usp=sharing" target="_blank" rel="noopener noreferrer">
+              Google Doc
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+
+          <div class="glass-card spotlight-card resource-item" data-res-id="p2-ds-m2m">
+            <div class="resource-left">
+              <input class="check-input res-check" type="checkbox" id="chk-p2-ds-m2m" />
+              <div class="resource-meta">
+                <label class="resource-title" for="chk-p2-ds-m2m">
+                  <span class="resource-title-text">DS L3 many-to-many</span>
+                  <span class="badge">10 pts · Corrigé</span>
+                </label>
+                <div class="resource-sub">10 questions à trous sur Pizza &amp; Ingredient avec corrigé complet.</div>
+              </div>
+            </div>
+            <a class="btn-link" href="https://docs.google.com/document/d/184VeMPZK-Lv1z_DmBXWLRWlgJvz_oUv92ibhI_waFME/edit?usp=sharing" target="_blank" rel="noopener noreferrer">
+              Google Doc
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+
+          <div class="glass-card spotlight-card resource-item" data-res-id="p2-qcm">
+            <div class="resource-left">
+              <input class="check-input res-check" type="checkbox" id="chk-p2-qcm" />
+              <div class="resource-meta">
+                <label class="resource-title" for="chk-p2-qcm">
+                  <span class="resource-title-text">QCM et exercices — Rechercher et filtrer avec Django ORM</span>
+                  <span class="badge">QCM + Exos</span>
+                </label>
+                <div class="resource-sub">QCM de 10 questions, fiche de mémorisation des commandes et exercices corrigés.</div>
+              </div>
+            </div>
+            <a class="btn-link" href="https://docs.google.com/document/d/1EfIORL_qT77d9hJX5Rs5l71_5H3tA0G7Tf2LjwsgANM/edit?usp=sharing" target="_blank" rel="noopener noreferrer">
+              Google Doc
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+
+          <div class="glass-card spotlight-card resource-item" data-res-id="p2-td3">
+            <div class="resource-left">
+              <input class="check-input res-check" type="checkbox" id="chk-p2-td3" />
+              <div class="resource-meta">
+                <label class="resource-title" for="chk-p2-td3">
+                  <span class="resource-title-text">TD 3 — Développer une API avec Django REST Framework</span>
+                  <span class="badge">APIView → Retrieve</span>
+                </label>
+                <div class="resource-sub">Exercices à trous sur <code>APIView</code> (liste + détail), <code>many=True</code> et comparaison avec <code>RetrieveAPIView</code>.</div>
+              </div>
+            </div>
+            <a class="btn-link" href="https://docs.google.com/document/d/1r5FLR5ls420UNwT1RhY4C9qytUN41bb4yajSCCySbwU/edit?usp=sharing" target="_blank" rel="noopener noreferrer">
+              Google Doc
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+
+          <div class="glass-card spotlight-card resource-item" data-res-id="p2-tdf">
+            <div class="resource-left">
+              <input class="check-input res-check" type="checkbox" id="chk-p2-tdf" />
+              <div class="resource-meta">
+                <label class="resource-title" for="chk-p2-tdf">
+                  <span class="resource-title-text">TD API DRF — Filtre par ingrédients</span>
+                  <span class="badge">Generic + Filtre</span>
+                </label>
+                <div class="resource-sub"><code>ListAPIView</code>, <code>RetrieveAPIView</code>, <code>lookup_field = "name"</code> et <code>get_queryset()</code>.</div>
+              </div>
+            </div>
+            <a class="btn-link" href="https://docs.google.com/document/d/11CqEY1ie-OP49rAtsVRZKDhdynJMsCj2gC-h-QCqnOY/edit?usp=sharing" target="_blank" rel="noopener noreferrer">
+              Google Doc
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Priorité 3 -->
+      <div class="priority-group">
+        <div class="priority-label">
+          <span class="badge">Priorité 3</span>
+          <span>Cours complets &amp; pages récapitulatives du blog (si un point reste flou)</span>
+        </div>
+        <div class="p3-grid">
+          <a class="glass-card spotlight-card p3-card" href="https://docs.google.com/document/d/1vK64H_Q7dFiXE1H3aLGMf1mAffY-podLPAMRM6elEho/edit?usp=sharing" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="p3-card-title">Cours : Django exemple Modèle</div>
+              <div class="p3-card-sub">Personne / Cours avec ForeignKey + ManyToManyField</div>
+            </div>
+            <span class="p3-card-foot">Ouvrir le doc →</span>
+          </a>
+          <a class="glass-card spotlight-card p3-card" href="https://docs.google.com/document/d/1MwW-s8Mr4gshLbPqwDxIaAOYkye25J0Ke4dbyaDDlIQ/edit?usp=sharing" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="p3-card-title">API Django : multi modèle</div>
+              <div class="p3-card-sub">Sérialiseurs imbriqués &amp; routes Pizza/Ingrédients</div>
+            </div>
+            <span class="p3-card-foot">Ouvrir le doc →</span>
+          </a>
+          <a class="glass-card spotlight-card p3-card" href="https://dupontl3.blogspot.com/2026/11/entrainement-ds.html" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="p3-card-title">Blog : Entraînement DS model</div>
+              <div class="p3-card-sub">Hub officiel des liens Modèles &amp; ORM</div>
+            </div>
+            <span class="p3-card-foot">Voir l'article →</span>
+          </a>
+          <a class="glass-card spotlight-card p3-card" href="https://dupontl3.blogspot.com/2026/11/entrainement-au-ds-api.html" target="_blank" rel="noopener noreferrer">
+            <div>
+              <div class="p3-card-title">Blog : Entraînement au DS API</div>
+              <div class="p3-card-sub">Hub officiel des liens API &amp; DRF</div>
+            </div>
+            <span class="p3-card-foot">Voir l'article →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 : ESPACE DE COURS -->
+    <section class="section reveal" id="cours">
+      <div class="glass-card workspace-bar">
+        <div>
+          <span class="section-kicker" style="margin-bottom:2px">02 · Synthèse de cours</span>
+          <h2 style="font-size:21px">Ce qu'il faut savoir écrire sans IA</h2>
+        </div>
+        <div class="segmented" role="tablist" aria-label="Filtrer les modules du cours">
+          <button class="seg-btn active" type="button" data-course-tab="all">Tout afficher</button>
+          <button class="seg-btn" type="button" data-course-tab="modeles">Modèles</button>
+          <button class="seg-btn" type="button" data-course-tab="orm">ORM</button>
+          <button class="seg-btn" type="button" data-course-tab="api">API DRF</button>
+        </div>
+      </div>
+
+      <!-- PARTIE A : MODELES -->
+      <div class="course-panel" id="modeles" data-panel="modeles">
+        <span class="section-kicker">Partie A · Architecture des données</span>
+        <h2 style="margin-bottom:6px">Les Modèles Django (<code>models.py</code>)</h2>
+        <p class="section-desc" style="margin-bottom:18px">
+          Un modèle est une classe Python qui hérite de <code>models.Model</code> et représente une table en base de données. Django ajoute automatiquement le champ <code>id</code> (clé primaire <code>pk</code>).
+        </p>
+
+        <div class="grid-2">
+          <div class="glass-card spotlight-card pad-card">
+            <h4>1. Relation Un-à-Plusieurs (<code>ForeignKey</code>)</h4>
+            <p style="font-size:13.5px; color:var(--text-secondary);">
+              Un <code>Auteur</code> peut écrire plusieurs <code>Livre</code>s, mais chaque <code>Livre</code> possède <strong>un seul</strong> auteur. La <code>ForeignKey</code> se place toujours du côté <strong>« plusieurs »</strong> (<code>Livre</code>).
+            </p>
+            <div class="code-card" style="margin-bottom:0">
+              <div class="code-head">
+                <div class="code-left">
+                  <span class="win-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></span>
+                  <span class="code-file">models.py — ForeignKey</span>
+                </div>
+                <button class="copy-btn" type="button">Copier</button>
+              </div>
+              <pre><code class="language-python">from django.db import models
+
+class Auteur(models.Model):
+    name = models.CharField(max_length=100)
+
+    def __str__(self):
+        return self.name
+
+class Livre(models.Model):
+    title = models.CharField(max_length=200)
+    auteur = models.ForeignKey(
+        Auteur,
+        on_delete=models.CASCADE,    # OBLIGATOIRE
+        related_name="livres",       # auteur.livres.all()
+        related_query_name="livre",  # Auteur.objects.filter(livre__title=...)
+    )
+
+    def __str__(self):
+        return self.title</code></pre>
+            </div>
+          </div>
+
+          <div class="glass-card spotlight-card pad-card">
+            <h4>2. Relation Plusieurs-à-Plusieurs (<code>ManyToManyField</code>)</h4>
+            <p style="font-size:13.5px; color:var(--text-secondary);">
+              Une <code>Pizza</code> a plusieurs <code>Ingredient</code>s, et un <code>Ingredient</code> apparaît dans plusieurs <code>Pizza</code>s. <strong>Pas de <code>on_delete</code></strong> sur un <code>ManyToManyField</code>.
+            </p>
+            <div class="code-card" style="margin-bottom:0">
+              <div class="code-head">
+                <div class="code-left">
+                  <span class="win-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></span>
+                  <span class="code-file">models.py — ManyToManyField</span>
+                </div>
+                <button class="copy-btn" type="button">Copier</button>
+              </div>
+              <pre><code class="language-python">class Ingredient(models.Model):
+    name = models.CharField(max_length=100, unique=True)
+    price = models.DecimalField(max_digits=6, decimal_places=2)
+
+    def __str__(self):
+        return self.name
+
+class Pizza(models.Model):
+    name = models.CharField(max_length=100)
+    ingredients = models.ManyToManyField(
+        Ingredient,
+        related_name="pizzas",       # ingredient.pizzas.all()
+        related_query_name="pizza",  # Ingredient.objects.filter(pizza__name=...)
+        blank=True,                  # Optionnel : autorise 0 ingrédient
+    )
+
+    def __str__(self):
+        return self.name</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout">
+          <div class="callout-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          </div>
+          <div>
+            <strong>Piège classique du prof : <code>related_name</code> vs <code>related_query_name</code></strong>
+            <ul>
+              <li><code>related_name="livres"</code> sert pour l'<strong>accès inverse en Python</strong> : <code>auteur.livres.all()</code>.</li>
+              <li><code>related_query_name="livre"</code> sert pour les <strong>filtres ORM inverses</strong> : <code>Auteur.objects.filter(livre__title="1984")</code>.</li>
+              <li>Si <code>related_query_name</code> n'est <strong>pas</strong> précisé, Django réutilise automatiquement <code>related_name</code> (soit <code>livres__title="1984"</code>).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- PARTIE B : ORM -->
+      <div class="course-panel module-divider" id="orm" data-panel="orm">
+        <span class="section-kicker">Partie B · Requêtes &amp; Relations</span>
+        <h2 style="margin-bottom:6px">L'ORM Django (Création &amp; Requêtes)</h2>
+        <p class="section-desc" style="margin-bottom:18px">
+          Manipuler la base de données en Python pur dans le shell (<code>py manage.py shell</code>) ou dans les vues.
+        </p>
+
+        <h3>1. Créer des objets et établir les relations</h3>
+        <div class="code-card">
+          <div class="code-head">
+            <div class="code-left">
+              <span class="win-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></span>
+              <span class="code-file">shell — ForeignKey vs ManyToMany</span>
+            </div>
+            <button class="copy-btn" type="button">Copier</button>
+          </div>
+          <pre><code class="language-python"># ForeignKey : on passe directement l'objet parent dans create()
+orwell = Auteur.objects.create(name="George Orwell")
+livre1 = Livre.objects.create(title="1984", auteur=orwell)
+
+# ManyToMany : on crée d'abord l'objet, PUIS on utilise .add(...)
+tomate = Ingredient.objects.create(name="Tomate", price=1.50)
+mozza = Ingredient.objects.create(name="Mozzarella", price=2.00)
+pizza = Pizza.objects.create(name="Margherita")
+pizza.ingredients.add(tomate, mozza)</code></pre>
+        </div>
+
+        <h3>2. Les commandes ORM indispensables</h3>
+        <div class="glass-card table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Besoin</th>
+                <th>Syntaxe</th>
+                <th>À retenir</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Tout récupérer</td>
+                <td><code>Pizza.objects.all()</code></td>
+                <td>Renvoie un <code>QuerySet</code> contenant tous les objets</td>
+              </tr>
+              <tr>
+                <td>Un seul objet précis</td>
+                <td><code>Pizza.objects.get(name="Reine")</code></td>
+                <td>Lève une erreur s'il y a 0 ou plusieurs résultats</td>
+              </tr>
+              <tr>
+                <td>Filtrer</td>
+                <td><code>Ingredient.objects.filter(price__lt=2)</code></td>
+                <td>Renvoie 0, 1 ou plusieurs résultats</td>
+              </tr>
+              <tr>
+                <td>Exclure</td>
+                <td><code>Pizza.objects.exclude(name="Reine")</code></td>
+                <td>Toutes les pizzas sauf « Reine »</td>
+              </tr>
+              <tr>
+                <td>Trier (croissant / décroissant)</td>
+                <td><code>.order_by("price")</code> / <code>.order_by("-price")</code></td>
+                <td>Le signe <code>-</code> inverse le tri</td>
+              </tr>
+              <tr>
+                <td>Compter / Tester l'existence</td>
+                <td><code>.count()</code> / <code>.exists()</code></td>
+                <td>Renvoie un entier / un booléen (<code>True</code> ou <code>False</code>)</td>
+              </tr>
+              <tr>
+                <td>Supprimer les doublons</td>
+                <td><code>.distinct()</code></td>
+                <td>Indispensable après un filtre sur une relation</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>3. Les lookups (<code>__</code>) à connaître par cœur</h3>
+        <div class="lookup-grid">
+          <div class="glass-card spotlight-card lookup-card">
+            <code>__gt</code> / <code>__gte</code> / <code>__lt</code> / <code>__lte</code>
+            <div style="color:var(--text-secondary)">Comparaisons numériques : <code>price__gt=2</code> (&gt; 2), <code>price__lte=10</code> (&le; 10).</div>
+          </div>
+          <div class="glass-card spotlight-card lookup-card">
+            <code>__startswith</code> / <code>__contains</code> / <code>__icontains</code> / <code>__iexact</code>
+            <div style="color:var(--text-secondary)">Texte : préfixe, contient, contient insensible à la casse, exact insensible à la casse.</div>
+          </div>
+          <div class="glass-card spotlight-card lookup-card">
+            <code>__in=["Tomate", "Jambon"]</code>
+            <div style="color:var(--text-secondary)">Appartient à une liste de valeurs. Sert à combiner plusieurs possibilités avec <strong>OU</strong>.</div>
+          </div>
+          <div class="glass-card spotlight-card lookup-card">
+            <code>__isnull=True</code> / <code>__isnull=False</code>
+            <div style="color:var(--text-secondary)">Absence / présence de relation. Ex : <code>Ingredient.objects.filter(pizzas__isnull=True)</code>.</div>
+          </div>
+        </div>
+
+        <h3>4. Traverser les relations, ET vs OU</h3>
+        <div class="code-card">
+          <div class="code-head">
+            <div class="code-left">
+              <span class="win-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></span>
+              <span class="code-file">orm_queries.py — Direct, Inverse, ET, OU</span>
+            </div>
+            <button class="copy-btn" type="button">Copier</button>
+          </div>
+          <pre><code class="language-python"># Sens direct
+livre.auteur
+pizza.ingredients.all()
+
+# Sens inverse (grâce à related_name)
+auteur.livres.all()
+tomate.pizzas.all()
+
+# Filtrer à travers une relation (sens direct)
+Livre.objects.filter(auteur__name="George Orwell")
+Pizza.objects.filter(ingredients__name="Tomate")  # Contient de la tomate (+ éventuellement d'autres)
+
+# Filtrer à travers une relation inverse (utilise related_query_name, sinon related_name)
+Auteur.objects.filter(livre__title__startswith="La").distinct()
+Ingredient.objects.filter(pizzas__name="Reine")
+
+# Combiner avec ET : chaîner deux .filter()
+Pizza.objects.filter(ingredients__name="Tomate").filter(ingredients__name="Jambon")
+
+# Combiner avec OU : __in=[...] + .distinct() (ou opérateur |)
+Pizza.objects.filter(ingredients__name__in=["Tomate", "Jambon"]).distinct()</code></pre>
+        </div>
+      </div>
+
+      <!-- PARTIE C : API DRF -->
+      <div class="course-panel module-divider" id="api" data-panel="api">
+        <span class="section-kicker">Partie C · Django REST Framework</span>
+        <h2 style="margin-bottom:6px">API DRF (<code>APIView</code> &amp; <code>GenericViews</code>)</h2>
+        <p class="section-desc" style="margin-bottom:18px">
+          Comprendre la progression exacte du cours : ce que tu codes à la main vs ce que DRF automatise.
+        </p>
+
+        <div class="steps-flow">
+          <div class="glass-card spotlight-card step-node">
+            <div class="step-num">ÉTAPE 01</div>
+            <div class="step-title">Django + JsonResponse</div>
+            <div class="step-desc">Recherche manuelle, construction du dictionnaire Python à la main, <code>JsonResponse</code>.</div>
+          </div>
+          <div class="glass-card spotlight-card step-node">
+            <div class="step-num">ÉTAPE 02</div>
+            <div class="step-title">ModelSerializer</div>
+            <div class="step-desc">Automatise la transformation Objet Django ↔ JSON (plus de dict à la main).</div>
+          </div>
+          <div class="glass-card spotlight-card step-node">
+            <div class="step-num">ÉTAPE 03</div>
+            <div class="step-title">APIView</div>
+            <div class="step-desc">Tu écris encore <code>get()</code>, <code>get_object_or_404</code>, <code>many=True</code> et <code>Response</code>.</div>
+          </div>
+          <div class="glass-card spotlight-card step-node">
+            <div class="step-num">ÉTAPE 04</div>
+            <div class="step-title">List / RetrieveAPIView</div>
+            <div class="step-desc">Tu fournis juste <code>queryset</code> et <code>serializer_class</code>. DRF gère tout <code>get()</code>.</div>
+          </div>
+        </div>
+
+        <h3>1. Les Sérialiseurs (<code>serializers.py</code>)</h3>
+        <div class="code-card">
+          <div class="code-head">
+            <div class="code-left">
+              <span class="win-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></span>
+              <span class="code-file">serializers.py — Imbrication &amp; SerializerMethodField</span>
+            </div>
+            <button class="copy-btn" type="button">Copier</button>
+          </div>
+          <pre><code class="language-python">from rest_framework import serializers
+from decimal import Decimal
+from .models import Pizza, Ingredient
+
+class IngredientSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Ingredient
+        fields = ["id", "name", "price"]
+
+class PizzaSerializer(serializers.ModelSerializer):
+    # Par défaut DRF ne renvoie que les IDs [1, 2]. Pour imbriquer les objets complets :
+    ingredients = IngredientSerializer(many=True, read_only=True)
+    # Champ calculé via la méthode get_&lt;nom_du_champ&gt;() :
+    price = serializers.SerializerMethodField()
+
+    class Meta:
+        model = Pizza
+        fields = ["id", "name", "ingredients", "price"]
+
+    def get_price(self, pizza):
+        if hasattr(pizza, "total_price"):
+            return pizza.total_price
+        return sum((i.price for i in pizza.ingredients.all()), Decimal("0.00"))</code></pre>
+        </div>
+
+        <h3>2. Les vues avec <code>APIView</code> vs Vues génériques</h3>
+        <div class="grid-2">
+          <div class="code-card" style="margin:0">
+            <div class="code-head">
+              <div class="code-left">
+                <span class="win-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></span>
+                <span class="code-file">views.py — APIView (explicite)</span>
+              </div>
+              <button class="copy-btn" type="button">Copier</button>
+            </div>
+            <pre><code class="language-python">from django.shortcuts import get_object_or_404
+from rest_framework.views import APIView
+from rest_framework.response import Response
+from .models import Pizza
+from .serializers import PizzaSerializer
+
+class PizzaListApi(APIView):
+    def get(self, request):
+        pizzas = Pizza.objects.all()
+        # many=True OBLIGATOIRE pour une liste !
+        serializer = PizzaSerializer(pizzas, many=True)
+        return Response(serializer.data)
+
+class PizzaDetailApi(APIView):
+    def get(self, request, pk):
+        pizza = get_object_or_404(Pizza, pk=pk)
+        serializer = PizzaSerializer(pizza)
+        return Response(serializer.data)</code></pre>
+          </div>
+
+          <div class="code-card" style="margin:0">
+            <div class="code-head">
+              <div class="code-left">
+                <span class="win-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></span>
+                <span class="code-file">views.py — Vues génériques</span>
+              </div>
+              <button class="copy-btn" type="button">Copier</button>
+            </div>
+            <pre><code class="language-python">from rest_framework.generics import ListAPIView, RetrieveAPIView
+from .models import Pizza
+from .serializers import PizzaSerializer
+
+# GET /api/pizzas/
+class PizzaListApi(ListAPIView):
+    queryset = Pizza.objects.all()
+    serializer_class = PizzaSerializer
+
+# GET /api/pizzas/1/ (recherche par pk par défaut)
+class PizzaDetailApi(RetrieveAPIView):
+    queryset = Pizza.objects.all()
+    serializer_class = PizzaSerializer
+
+# GET /api/pizzas/name/Reine/ (recherche par name)
+class PizzaByNameApi(RetrieveAPIView):
+    queryset = Pizza.objects.all()
+    serializer_class = PizzaSerializer
+    lookup_field = "name"</code></pre>
+          </div>
+        </div>
+
+        <h3>3. Personnaliser <code>get_queryset()</code> : <code>query_params</code> vs <code>kwargs</code></h3>
+        <div class="glass-card table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Type de paramètre</th>
+                <th>Exemple d'URL</th>
+                <th>Route dans <code>urls.py</code></th>
+                <th>Récupération dans la vue</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Paramètre de requête</strong> (<code>?</code>)</td>
+                <td><code>/api/pizzas/?ingredient=tomate</code></td>
+                <td><code>path("pizzas/", PizzaListApi.as_view())</code></td>
+                <td><code>self.request.query_params.get("ingredient")</code><br /><span style="color:var(--text-muted); font-size:12.5px">Renvoie <code>None</code> si absent</span></td>
+              </tr>
+              <tr>
+                <td><strong>Paramètre de chemin</strong></td>
+                <td><code>/api/pizzas/price/15/</code></td>
+                <td><code>path("pizzas/price/&lt;int:price&gt;/", ...)</code></td>
+                <td><code>self.kwargs["price"]</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2">
+          <div class="code-card" style="margin:0">
+            <div class="code-head">
+              <div class="code-left">
+                <span class="win-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></span>
+                <span class="code-file">get_queryset() — query_params</span>
+              </div>
+              <button class="copy-btn" type="button">Copier</button>
+            </div>
+            <pre><code class="language-python">class PizzaListApi(ListAPIView):
+    serializer_class = PizzaSerializer
+
+    def get_queryset(self):
+        pizzas = Pizza.objects.all()
+        ingredient = self.request.query_params.get("ingredient")
+        if ingredient:
+            pizzas = pizzas.filter(
+                ingredients__name__iexact=ingredient
+            ).distinct()
+        return pizzas</code></pre>
+          </div>
+
+          <div class="code-card" style="margin:0">
+            <div class="code-head">
+              <div class="code-left">
+                <span class="win-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></span>
+                <span class="code-file">get_queryset() — annotate + kwargs</span>
+              </div>
+              <button class="copy-btn" type="button">Copier</button>
+            </div>
+            <pre><code class="language-python">from django.db.models import Sum
+
+class PizzaCheapListApi(ListAPIView):
+    serializer_class = PizzaSerializer
+
+    def get_queryset(self):
+        return (
+            Pizza.objects
+            .annotate(total_price=Sum("ingredients__price"))
+            .filter(total_price__lt=self.kwargs["price"])
+            .prefetch_related("ingredients")
+        )</code></pre>
+          </div>
+        </div>
+
+        <h3>4. Les routes (<code>urls.py</code>)</h3>
+        <p style="font-size:14px; color:var(--text-secondary);">
+          Toujours appeler <code>.as_view()</code> sur les vues basées sur des classes (<code>APIView</code>, <code>ListAPIView</code>, <code>RetrieveAPIView</code>) pour obtenir une fonction appelable par Django.
+        </p>
+        <div class="code-card">
+          <div class="code-head">
+            <div class="code-left">
+              <span class="win-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></span>
+              <span class="code-file">project/urls.py &amp; pizzas/urls.py</span>
+            </div>
+            <button class="copy-btn" type="button">Copier</button>
+          </div>
+          <pre><code class="language-python"># project/urls.py
+from django.urls import path, include
+urlpatterns = [
+    path("api/", include("pizzas.urls")),
+]
+
+# pizzas/urls.py
+from django.urls import path
+from .views import PizzaListApi, PizzaDetailApi, PizzaByNameApi
+
+urlpatterns = [
+    path("pizzas/", PizzaListApi.as_view()),
+    path("pizzas/&lt;int:pk&gt;/", PizzaDetailApi.as_view()),
+    path("pizzas/name/&lt;str:name&gt;/", PizzaByNameApi.as_view()),
+]</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 : DS BLANC -->
+    <section class="section reveal" id="ds-blanc">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">03 · Entraînement réaliste (20 points)</span>
+          <h2>DS Blanc Complet — Format exact du prof</h2>
+          <p class="section-desc">
+            <strong>Contexte :</strong> Catalogue de <strong>Films</strong>, leurs <strong>Réalisateurs</strong> (un film a un seul réalisateur, un réalisateur peut réaliser plusieurs films) et leurs <strong>Acteurs</strong> (un film a plusieurs acteurs, un acteur peut jouer dans plusieurs films).
+          </p>
+        </div>
+      </div>
+
+      <div class="ds-hud">
+        <div class="ds-hud-top">
+          <div class="score-pill">
+            <span>Auto-évaluation DS Blanc :</span>
+            <span class="score-value" id="scoreValue">0 / 20</span>
+          </div>
+          <div class="toolbar-actions">
+            <button class="btn btn-accent" id="showAllAnswers" type="button">Tout révéler</button>
+            <button class="btn" id="hideAllAnswers" type="button">Tout masquer</button>
+            <button class="btn" id="resetScore" type="button">Reset</button>
+          </div>
+        </div>
+        <div class="hud-score-track">
+          <div class="hud-score-fill" id="hudScoreFill"></div>
+        </div>
+        <div class="ds-hud-bottom">
+          <div class="filter-pills" role="group" aria-label="Filtrer les questions du DS">
+            <button class="filter-pill active" type="button" data-ds-filter="all">Tout (13)</button>
+            <button class="filter-pill" type="button" data-ds-filter="modeles">Modèles (2)</button>
+            <button class="filter-pill" type="button" data-ds-filter="orm">ORM (7)</button>
+            <button class="filter-pill" type="button" data-ds-filter="api">API DRF (4)</button>
+            <button class="filter-pill" type="button" data-ds-filter="unvalidated">À revoir</button>
+          </div>
+          <span id="filterStatus" style="font-family:var(--font-mono); font-size:11.5px; color:var(--text-muted);">13 questions affichées</span>
+        </div>
+      </div>
+
+      <!-- PARTIE 1 -->
+      <div class="ds-part-title" data-part-header="modeles">
+        <span>Partie 1 — Modèles</span>
+        <span class="badge">4 points</span>
+      </div>
+
+      <article class="glass-card spotlight-card q-card" data-qid="q1" data-pts="2" data-part="modeles">
+        <div class="q-head">
+          <div class="q-title">
+            <span>Q1 — Compléter <code>models.py</code></span>
+            <span class="badge">2 pts</span>
+          </div>
+          <div class="q-controls">
+            <label class="grade-label"><input type="checkbox" class="grade-check" /> Validé (+2 pts)</label>
+            <button class="btn toggle-answer" type="button">Voir le corrigé</button>
+          </div>
+        </div>
+        <p class="q-prompt">
+          Compléter <code>models.py</code> pour pouvoir écrire <code>realisateur.films.all()</code>, <code>acteur.films.all()</code> et <code>Realisateur.objects.filter(film__title="Inception")</code>.
+        </p>
+        <div class="code-card" style="margin-bottom:0">
+          <div class="code-head">
+            <div class="code-left"><span class="win-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></span><span class="code-file">models.py</span></div>
+            <button class="copy-btn" type="button">Copier</button>
+          </div>
+          <pre><code class="language-python">from django.db import models
+
+class Realisateur(models.Model):
+    name = models.___(1)___(max_length=100)
+    def __str__(self):
+        return self.name
+
+class Acteur(models.Model):
+    name = models.CharField(max_length=100)
+    def __str__(self):
+        return self.name
+
+class Film(models.Model):
+    title = models.CharField(max_length=200)
+    year = models.IntegerField()
+    realisateur = models.___(2)___(
+        Realisateur,
+        on_delete=models.___(3)___,
+        related_name="___(4)___",
+        related_query_name="___(5)___"
+    )
+    acteurs = models.___(6)___(
+        Acteur,
+        related_name="films"
+    )</code></pre>
+        </div>
+        <div class="q-answer">
+          <span class="q-answer-label">Corrigé Q1</span>
+          (1) <code>CharField</code> · (2) <code>ForeignKey</code> · (3) <code>CASCADE</code> · (4) <code>films</code> · (5) <code>film</code> · (6) <code>ManyToManyField</code>
+        </div>
+      </article>
+
+      <article class="glass-card spotlight-card q-card" data-qid="q2" data-pts="2" data-part="modeles">
+        <div class="q-head">
+          <div class="q-title">
+            <span>Q2 — Créer les objets &amp; associer les acteurs</span>
+            <span class="badge">2 pts</span>
+          </div>
+          <div class="q-controls">
+            <label class="grade-label"><input type="checkbox" class="grade-check" /> Validé (+2 pts)</label>
+            <button class="btn toggle-answer" type="button">Voir le corrigé</button>
+          </div>
+        </div>
+        <p class="q-prompt">
+          Créer le réalisateur <code>"Christopher Nolan"</code>, le film <code>"Inception"</code> (2010), et lui associer deux acteurs déjà existants (<code>dicaprio</code> et <code>hardy</code>).
+        </p>
+        <div class="code-card" style="margin-bottom:0">
+          <div class="code-head">
+            <div class="code-left"><span class="win-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></span><span class="code-file">shell</span></div>
+            <button class="copy-btn" type="button">Copier</button>
+          </div>
+          <pre><code class="language-python">nolan = Realisateur.objects.___(1)___(name="Christopher Nolan")
+film = Film.objects.create(title="Inception", year=2010, realisateur=___(2)___)
+film.___(3)___.___(4)___(dicaprio, hardy)</code></pre>
+        </div>
+        <div class="q-answer">
+          <span class="q-answer-label">Corrigé Q2</span>
+          (1) <code>create</code> · (2) <code>nolan</code> · (3) <code>acteurs</code> · (4) <code>add</code>
+        </div>
+      </article>
+
+      <!-- PARTIE 2 -->
+      <div class="ds-part-title" data-part-header="orm">
+        <span>Partie 2 — Requêtes ORM</span>
+        <span class="badge">7 points</span>
+      </div>
+
+      <article class="glass-card spotlight-card q-card" data-qid="q3" data-pts="1" data-part="orm">
+        <div class="q-head">
+          <div class="q-title"><span>Q3 — Filtrer &amp; trier</span><span class="badge">1 pt</span></div>
+          <div class="q-controls">
+            <label class="grade-label"><input type="checkbox" class="grade-check" /> Validé (+1 pt)</label>
+            <button class="btn toggle-answer" type="button">Voir le corrigé</button>
+          </div>
+        </div>
+        <p class="q-prompt">Récupérer tous les films sortis <strong>après 2015</strong> (strictement supérieur) triés du plus récent au plus ancien.</p>
+        <div class="q-answer">
+          <span class="q-answer-label">Corrigé Q3</span>
+          <code>Film.objects.filter(year__gt=2015).order_by("-year")</code>
+        </div>
+      </article>
+
+      <article class="glass-card spotlight-card q-card" data-qid="q4" data-pts="1" data-part="orm">
+        <div class="q-head">
+          <div class="q-title"><span>Q4 — Relation inverse</span><span class="badge">1 pt</span></div>
+          <div class="q-controls">
+            <label class="grade-label"><input type="checkbox" class="grade-check" /> Validé (+1 pt)</label>
+            <button class="btn toggle-answer" type="button">Voir le corrigé</button>
+          </div>
+        </div>
+        <p class="q-prompt">À partir d'un objet <code>nolan</code>, récupérer tous ses films via la relation inverse.</p>
+        <div class="q-answer">
+          <span class="q-answer-label">Corrigé Q4</span>
+          <code>nolan.films.all()</code>
+        </div>
+      </article>
+
+      <article class="glass-card spotlight-card q-card" data-qid="q5" data-pts="1" data-part="orm">
+        <div class="q-head">
+          <div class="q-title"><span>Q5 — Filtrer à travers la relation directe</span><span class="badge">1 pt</span></div>
+          <div class="q-controls">
+            <label class="grade-label"><input type="checkbox" class="grade-check" /> Validé (+1 pt)</label>
+            <button class="btn toggle-answer" type="button">Voir le corrigé</button>
+          </div>
+        </div>
+        <p class="q-prompt">Trouver tous les films réalisés par <code>"Christopher Nolan"</code> en partant du modèle <code>Film</code>.</p>
+        <div class="q-answer">
+          <span class="q-answer-label">Corrigé Q5</span>
+          <code>Film.objects.filter(realisateur__name="Christopher Nolan")</code>
+        </div>
+      </article>
+
+      <article class="glass-card spotlight-card q-card" data-qid="q6" data-pts="1" data-part="orm">
+        <div class="q-head">
+          <div class="q-title"><span>Q6 — Combinaison ET</span><span class="badge">1 pt</span></div>
+          <div class="q-controls">
+            <label class="grade-label"><input type="checkbox" class="grade-check" /> Validé (+1 pt)</label>
+            <button class="btn toggle-answer" type="button">Voir le corrigé</button>
+          </div>
+        </div>
+        <p class="q-prompt">Trouver les films où jouent <strong>à la fois</strong> <code>"Leonardo DiCaprio"</code> <strong>ET</strong> <code>"Tom Hardy"</code>.</p>
+        <div class="q-answer">
+          <span class="q-answer-label">Corrigé Q6</span>
+          <code>Film.objects.filter(acteurs__name="Leonardo DiCaprio").filter(acteurs__name="Tom Hardy")</code>
+        </div>
+      </article>
+
+      <article class="glass-card spotlight-card q-card" data-qid="q7" data-pts="1" data-part="orm">
+        <div class="q-head">
+          <div class="q-title"><span>Q7 — Combinaison OU sans doublons</span><span class="badge">1 pt</span></div>
+          <div class="q-controls">
+            <label class="grade-label"><input type="checkbox" class="grade-check" /> Validé (+1 pt)</label>
+            <button class="btn toggle-answer" type="button">Voir le corrigé</button>
+          </div>
+        </div>
+        <p class="q-prompt">Trouver les films où joue <code>"Leonardo DiCaprio"</code> <strong>OU</strong> <code>"Brad Pitt"</code>, <strong>sans doublons</strong>.</p>
+        <div class="q-answer">
+          <span class="q-answer-label">Corrigé Q7</span>
+          <code>Film.objects.filter(acteurs__name__in=["Leonardo DiCaprio", "Brad Pitt"]).distinct()</code>
+        </div>
+      </article>
+
+      <article class="glass-card spotlight-card q-card" data-qid="q8" data-pts="1" data-part="orm">
+        <div class="q-head">
+          <div class="q-title"><span>Q8 — Filtre inverse avec <code>related_query_name</code></span><span class="badge">1 pt</span></div>
+          <div class="q-controls">
+            <label class="grade-label"><input type="checkbox" class="grade-check" /> Validé (+1 pt)</label>
+            <button class="btn toggle-answer" type="button">Voir le corrigé</button>
+          </div>
+        </div>
+        <p class="q-prompt">Trouver les réalisateurs ayant réalisé au moins un film dont le titre commence par <code>"The"</code>, sans doublons.</p>
+        <div class="q-answer">
+          <span class="q-answer-label">Corrigé Q8</span>
+          <code>Realisateur.objects.filter(film__title__startswith="The").distinct()</code>
+          <div style="margin-top:5px; font-size:12.5px; color:var(--text-secondary);">On utilise <code>film</code> grâce à <code>related_query_name="film"</code> défini en Q1.</div>
+        </div>
+      </article>
+
+      <article class="glass-card spotlight-card q-card" data-qid="q9" data-pts="1" data-part="orm">
+        <div class="q-head">
+          <div class="q-title"><span>Q9 — Objets sans relation</span><span class="badge">1 pt</span></div>
+          <div class="q-controls">
+            <label class="grade-label"><input type="checkbox" class="grade-check" /> Validé (+1 pt)</label>
+            <button class="btn toggle-answer" type="button">Voir le corrigé</button>
+          </div>
+        </div>
+        <p class="q-prompt">Trouver les acteurs qui ne jouent dans <strong>aucun</strong> film.</p>
+        <div class="q-answer">
+          <span class="q-answer-label">Corrigé Q9</span>
+          <code>Acteur.objects.filter(films__isnull=True)</code>
+        </div>
+      </article>
+
+      <!-- PARTIE 3 -->
+      <div class="ds-part-title" data-part-header="api">
+        <span>Partie 3 — API Django REST Framework</span>
+        <span class="badge">9 points</span>
+      </div>
+
+      <article class="glass-card spotlight-card q-card" data-qid="q10" data-pts="2" data-part="api">
+        <div class="q-head">
+          <div class="q-title"><span>Q10 — Sérialiseur imbriqué</span><span class="badge">2 pts</span></div>
+          <div class="q-controls">
+            <label class="grade-label"><input type="checkbox" class="grade-check" /> Validé (+2 pts)</label>
+            <button class="btn toggle-answer" type="button">Voir le corrigé</button>
+          </div>
+        </div>
+        <p class="q-prompt">Compléter <code>FilmSerializer</code> pour qu'il renvoie <code>id</code>, <code>title</code>, <code>year</code> et les objets complets des <code>acteurs</code> (pas seulement leurs IDs).</p>
+        <div class="code-card" style="margin-bottom:0">
+          <div class="code-head">
+            <div class="code-left"><span class="win-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></span><span class="code-file">serializers.py</span></div>
+            <button class="copy-btn" type="button">Copier</button>
+          </div>
+          <pre><code class="language-python">from rest_framework import serializers
+from .models import Film, Acteur
+
+class ActeurSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Acteur
+        fields = ["id", "name"]
+
+class FilmSerializer(serializers.___(1)___):
+    acteurs = ___(2)___(many=___(3)___, read_only=True)
+    class Meta:
+        model = Film
+        fields = [___(4)___]</code></pre>
+        </div>
+        <div class="q-answer">
+          <span class="q-answer-label">Corrigé Q10</span>
+          (1) <code>ModelSerializer</code> · (2) <code>ActeurSerializer</code> · (3) <code>True</code> · (4) <code>"id", "title", "year", "acteurs"</code>
+        </div>
+      </article>
+
+      <article class="glass-card spotlight-card q-card" data-qid="q11" data-pts="2" data-part="api">
+        <div class="q-head">
+          <div class="q-title"><span>Q11 — Vue avec <code>APIView</code></span><span class="badge">2 pts</span></div>
+          <div class="q-controls">
+            <label class="grade-label"><input type="checkbox" class="grade-check" /> Validé (+2 pts)</label>
+            <button class="btn toggle-answer" type="button">Voir le corrigé</button>
+          </div>
+        </div>
+        <p class="q-prompt">Compléter la vue qui renvoie un seul film à partir de son <code>pk</code> (et une 404 s'il n'existe pas).</p>
+        <div class="code-card" style="margin-bottom:0">
+          <div class="code-head">
+            <div class="code-left"><span class="win-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></span><span class="code-file">views.py</span></div>
+            <button class="copy-btn" type="button">Copier</button>
+          </div>
+          <pre><code class="language-python">class FilmDetailApi(APIView):
+    def get(self, request, pk):
+        film = ___(1)___(Film, pk=pk)
+        serializer = FilmSerializer(___(2)___)
+        return ___(3)___(serializer.___(4)___)</code></pre>
+        </div>
+        <div class="q-answer">
+          <span class="q-answer-label">Corrigé Q11</span>
+          (1) <code>get_object_or_404</code> · (2) <code>film</code> · (3) <code>Response</code> · (4) <code>data</code>
+        </div>
+      </article>
+
+      <article class="glass-card spotlight-card q-card" data-qid="q12" data-pts="3" data-part="api">
+        <div class="q-head">
+          <div class="q-title"><span>Q12 — Vue générique avec filtre <code>query_params</code></span><span class="badge">3 pts</span></div>
+          <div class="q-controls">
+            <label class="grade-label"><input type="checkbox" class="grade-check" /> Validé (+3 pts)</label>
+            <button class="btn toggle-answer" type="button">Voir le corrigé</button>
+          </div>
+        </div>
+        <p class="q-prompt">Compléter <code>FilmListApi</code> (<code>ListAPIView</code>) pour que <code>/api/films/?acteur=DiCaprio</code> renvoie uniquement les films contenant un acteur dont le nom contient <code>"DiCaprio"</code> (insensible à la casse), et tous les films si le paramètre est absent.</p>
+        <div class="code-card" style="margin-bottom:0">
+          <div class="code-head">
+            <div class="code-left"><span class="win-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></span><span class="code-file">views.py</span></div>
+            <button class="copy-btn" type="button">Copier</button>
+          </div>
+          <pre><code class="language-python">class FilmListApi(___(1)___):
+    serializer_class = FilmSerializer
+
+    def ___(2)___(self):
+        films = Film.objects.all()
+        acteur = self.request.___(3)___.get("acteur")
+        if acteur:
+            films = films.filter(___(4)___=acteur).___(5)___()
+        return films</code></pre>
+        </div>
+        <div class="q-answer">
+          <span class="q-answer-label">Corrigé Q12</span>
+          (1) <code>ListAPIView</code> · (2) <code>get_queryset</code> · (3) <code>query_params</code> · (4) <code>acteurs__name__icontains</code> · (5) <code>distinct</code>
+        </div>
+      </article>
+
+      <article class="glass-card spotlight-card q-card" data-qid="q13" data-pts="2" data-part="api">
+        <div class="q-head">
+          <div class="q-title"><span>Q13 — Routes &amp; Compréhension</span><span class="badge">2 pts</span></div>
+          <div class="q-controls">
+            <label class="grade-label"><input type="checkbox" class="grade-check" /> Validé (+2 pts)</label>
+            <button class="btn toggle-answer" type="button">Voir le corrigé</button>
+          </div>
+        </div>
+        <div class="q-prompt">
+          <p style="margin-bottom:6px"><strong>1.</strong> Écrire la route dans <code>films/urls.py</code> pour <code>/api/films/title/Inception/</code> qui appelle une <code>RetrieveAPIView</code> (<code>FilmByTitleApi</code>) avec <code>lookup_field = "title"</code>.</p>
+          <p style="margin-bottom:0"><strong>2.</strong> Expliquer en une phrase la différence entre <code>self.kwargs</code> et <code>self.request.query_params</code>.</p>
+        </div>
+        <div class="q-answer">
+          <span class="q-answer-label">Corrigé Q13</span>
+          <p style="margin-bottom:6px"><strong>1.</strong> <code>path("films/title/&lt;str:title&gt;/", FilmByTitleApi.as_view())</code></p>
+          <p style="margin-bottom:0"><strong>2.</strong> <code>self.kwargs</code> récupère les paramètres déclarés dans le chemin de l'URL (<code>&lt;int:pk&gt;</code>, <code>&lt;str:title&gt;</code>), tandis que <code>self.request.query_params</code> récupère les paramètres situés après le <code>?</code> (<code>?acteur=DiCaprio</code>).</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION 4 : PLAN 3H -->
+    <section class="section reveal" id="plan">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">04 · Stratégie week-end</span>
+          <h2>Plan d'attaque efficace en 3h</h2>
+          <p class="section-desc">
+            Découpage recommandé pour passer de « bases théoriques » à « prêt à coder sur feuille sans IA ».
+          </p>
+        </div>
+      </div>
+
+      <div class="plan-grid">
+        <div class="glass-card spotlight-card plan-card" data-plan-id="step-1">
+          <div class="plan-top">
+            <span class="badge badge-accent">PHASE 1 · 1h</span>
+            <input class="check-input plan-check" type="checkbox" id="plan-1" aria-label="Marquer Phase 1 terminée" />
+          </div>
+          <h3 class="plan-title" style="margin:0">Modèles &amp; ORM</h3>
+          <p class="plan-desc">
+            Lis les 2 fiches mémo (<code>ForeignKey</code> &amp; <code>ManyToMany</code>), puis fais les 2 DS blancs ORM et le QCM ORM du prof en vérifiant tes erreurs.
+          </p>
+        </div>
+
+        <div class="glass-card spotlight-card plan-card" data-plan-id="step-2">
+          <div class="plan-top">
+            <span class="badge badge-accent">PHASE 2 · 1h</span>
+            <input class="check-input plan-check" type="checkbox" id="plan-2" aria-label="Marquer Phase 2 terminée" />
+          </div>
+          <h3 class="plan-title" style="margin:0">API DRF</h3>
+          <p class="plan-desc">
+            Lis <em>APIView aux vues génériques</em> + <em>Faire le point sur DRF</em>, puis fais le TD 3 et le TD Filtre par ingrédients.
+          </p>
+        </div>
+
+        <div class="glass-card spotlight-card plan-card" data-plan-id="step-3">
+          <div class="plan-top">
+            <span class="badge badge-emerald">PHASE 3 · 1h</span>
+            <input class="check-input plan-check" type="checkbox" id="plan-3" aria-label="Marquer Phase 3 terminée" />
+          </div>
+          <h3 class="plan-title" style="margin:0">Pratique sans IA</h3>
+          <p class="plan-desc">
+            Refais le DS Blanc ci-dessus sur feuille ou dans un éditeur <strong>sans autocomplétion</strong> jusqu'à maîtriser <code>related_name</code>, <code>__</code>, <code>many=True</code>, <code>as_view()</code>, <code>lookup_field</code> et <code>get_queryset()</code>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Guide de révision DS Django · L3 MIAGE (Programme 2026 — dupontl3.blogspot.com)</span>
+      <span>Sauvegarde locale automatique via <code>localStorage</code></span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const STORAGE_THEME = "ds_django_theme_v2";
+      const STORAGE_RES = "ds_django_res_v1";
+      const STORAGE_SCORE = "ds_django_score_v1";
+      const STORAGE_PLAN = "ds_django_plan_v1";
+      const CIRCUMFERENCE = 2 * Math.PI * 28; // 175.929
+
+      function loadMap(key) {
+        try { return JSON.parse(localStorage.getItem(key) || "{}"); } catch (e) { return {}; }
+      }
+      function saveMap(key, map) {
+        try { localStorage.setItem(key, JSON.stringify(map)); } catch (e) {}
+      }
+
+      // 1. Theme toggle (Dark default + Light toggle)
+      const htmlEl = document.documentElement;
+      const themeBtn = document.getElementById("themeToggle");
+      const iconSun = document.getElementById("iconSun");
+      const iconMoon = document.getElementById("iconMoon");
+      const themeLabel = document.getElementById("themeLabel");
+
+      function applyTheme(theme) {
+        htmlEl.setAttribute("data-theme", theme);
+        const isDark = theme === "dark";
+        iconSun.style.display = isDark ? "block" : "none";
+        iconMoon.style.display = isDark ? "none" : "block";
+        themeLabel.textContent = isDark ? "Clair" : "Sombre";
+        try { localStorage.setItem(STORAGE_THEME, theme); } catch (e) {}
+      }
+
+      const savedTheme = (() => {
+        try { return localStorage.getItem(STORAGE_THEME); } catch (e) { return null; }
+      })();
+      applyTheme(savedTheme === "light" ? "light" : "dark");
+
+      themeBtn.addEventListener("click", () => {
+        applyTheme(htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      });
+
+      // 2. Cursor-reactive spotlight on cards
+      document.querySelectorAll(".spotlight-card").forEach(card => {
+        card.addEventListener("mousemove", e => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--mx", (e.clientX - rect.left) + "px");
+          card.style.setProperty("--my", (e.clientY - rect.top) + "px");
+        });
+      });
+
+      // 3. Scroll reveal & reading progress
+      const reveals = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.05 });
+        reveals.forEach(el => io.observe(el));
+      } else {
+        reveals.forEach(el => el.classList.add("is-visible"));
+      }
+
+      const progressBar = document.getElementById("readProgress");
+      const navLinks = Array.from(document.querySelectorAll(".nav-links a"));
+      const navSections = navLinks
+        .map(a => document.querySelector(a.getAttribute("href")))
+        .filter(Boolean);
+
+      function onScroll() {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+        progressBar.style.width = pct + "%";
+
+        let currentId = "";
+        for (const sec of navSections) {
+          if (sec.getBoundingClientRect().top <= 150) currentId = sec.id;
+        }
+        navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + currentId));
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      // 4. Segmented Course Tabs
+      const tabBtns = Array.from(document.querySelectorAll("[data-course-tab]"));
+      const panels = Array.from(document.querySelectorAll("[data-panel]"));
+
+      function setCourseTab(target) {
+        tabBtns.forEach(b => b.classList.toggle("active", b.dataset.courseTab === target));
+        panels.forEach(p => {
+          const show = target === "all" || p.dataset.panel === target;
+          p.hidden = !show;
+          if (target !== "all") {
+            p.classList.remove("module-divider");
+          } else if (p.dataset.panel !== "modeles") {
+            p.classList.add("module-divider");
+          }
+        });
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener("click", () => setCourseTab(btn.dataset.courseTab));
+      });
+
+      // 5. Single-pass Python syntax highlighter (with blank pills inside or outside quotes)
+      function escapeHtml(str) {
+        return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+
+      function renderWithBlanks(str, clsName) {
+        const parts = str.split(/(___\(\d+\)___|___\d*___)/g);
+        return parts.map(part => {
+          if (/^___/.test(part)) {
+            return '<span class="tok-blank">' + escapeHtml(part) + "</span>";
+          }
+          return part ? '<span class="' + clsName + '">' + escapeHtml(part) + "</span>" : "";
+        }).join("");
+      }
+
+      const KEYWORDS = new Set([
+        "from", "import", "class", "def", "return", "if", "else", "elif",
+        "for", "in", "not", "and", "or", "True", "False", "None", "self", "as"
+      ]);
+
+      const TOKEN_RE = /(#[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|___\(\d+\)___|___\d*___|\b\d+(?:\.\d+)?\b|\b[A-Za-z_][A-Za-z0-9_]*\b)/g;
+
+      document.querySelectorAll("code.language-python").forEach(codeEl => {
+        const raw = codeEl.textContent;
+        codeEl.dataset.raw = raw;
+        let out = "";
+        let lastIdx = 0;
+        TOKEN_RE.lastIndex = 0;
+        let match;
+        while ((match = TOKEN_RE.exec(raw)) !== null) {
+          out += escapeHtml(raw.slice(lastIdx, match.index));
+          const tok = match[0];
+          if (tok.startsWith("#")) {
+            out += '<span class="tok-com">' + escapeHtml(tok) + "</span>";
+          } else if (tok.startsWith('"') || tok.startsWith("'")) {
+            out += renderWithBlanks(tok, "tok-str");
+          } else if (tok.startsWith("___")) {
+            out += '<span class="tok-blank">' + escapeHtml(tok) + "</span>";
+          } else if (/^\d/.test(tok)) {
+            out += '<span class="tok-num">' + escapeHtml(tok) + "</span>";
+          } else if (KEYWORDS.has(tok)) {
+            out += '<span class="tok-kw">' + escapeHtml(tok) + "</span>";
+          } else if (/^[A-Z][A-Za-z0-9_]*$/.test(tok)) {
+            out += '<span class="tok-cls">' + escapeHtml(tok) + "</span>";
+          } else {
+            out += escapeHtml(tok);
+          }
+          lastIdx = TOKEN_RE.lastIndex;
+        }
+        out += escapeHtml(raw.slice(lastIdx));
+        codeEl.innerHTML = out;
+      });
+
+      // 6. Copy buttons
+      document.querySelectorAll(".code-card").forEach(card => {
+        const btn = card.querySelector(".copy-btn");
+        const codeEl = card.querySelector("code");
+        if (!btn || !codeEl) return;
+        btn.addEventListener("click", async () => {
+          const text = codeEl.dataset.raw || codeEl.textContent;
+          try {
+            await navigator.clipboard.writeText(text);
+          } catch (e) {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          }
+          btn.textContent = "Copié ✓";
+          btn.classList.add("copied");
+          setTimeout(() => {
+            btn.textContent = "Copier";
+            btn.classList.remove("copied");
+          }, 1600);
+        });
+      });
+
+      // Helper for SVG Ring progress
+      function updateRing(ringId, labelId, value, max) {
+        const ring = document.getElementById(ringId);
+        const label = document.getElementById(labelId);
+        const ratio = max > 0 ? Math.min(1, Math.max(0, value / max)) : 0;
+        if (ring) ring.style.strokeDashoffset = (CIRCUMFERENCE * (1 - ratio)).toFixed(2);
+        if (label) label.textContent = value + "/" + max;
+      }
+
+      // 7. Resource checklist
+      const resItems = Array.from(document.querySelectorAll(".resource-item[data-res-id]"));
+      const resCounter = document.getElementById("resCounter");
+      const resFill = document.getElementById("resProgressFill");
+      const resState = loadMap(STORAGE_RES);
+
+      function renderResProgress() {
+        let done = 0;
+        resItems.forEach(item => {
+          const cb = item.querySelector(".res-check");
+          const checked = Boolean(resState[item.dataset.resId]);
+          cb.checked = checked;
+          item.classList.toggle("is-done", checked);
+          if (checked) done++;
+        });
+        resCounter.textContent = done + " / " + resItems.length + " complétés";
+        resFill.style.width = ((done / resItems.length) * 100) + "%";
+        updateRing("ringDocs", "kpiDocs", done, resItems.length);
+      }
+
+      resItems.forEach(item => {
+        item.querySelector(".res-check").addEventListener("change", e => {
+          resState[item.dataset.resId] = e.target.checked;
+          saveMap(STORAGE_RES, resState);
+          renderResProgress();
+        });
+      });
+      renderResProgress();
+
+      // 8. DS Blanc HUD, Filters & Score
+      const qCards = Array.from(document.querySelectorAll(".q-card[data-qid]"));
+      const partHeaders = Array.from(document.querySelectorAll("[data-part-header]"));
+      const scoreValueEl = document.getElementById("scoreValue");
+      const hudScoreFill = document.getElementById("hudScoreFill");
+      const filterPills = Array.from(document.querySelectorAll("[data-ds-filter]"));
+      const filterStatus = document.getElementById("filterStatus");
+      const scoreState = loadMap(STORAGE_SCORE);
+      let activeFilter = "all";
+
+      function applyDsFilter() {
+        let visibleCount = 0;
+        const visibleParts = new Set();
+        qCards.forEach(card => {
+          const part = card.dataset.part;
+          const validated = Boolean(scoreState[card.dataset.qid]);
+          const show =
+            activeFilter === "all" ||
+            (activeFilter === "unvalidated" && !validated) ||
+            part === activeFilter;
+          card.style.display = show ? "" : "none";
+          if (show) {
+            visibleCount++;
+            visibleParts.add(part);
+          }
+        });
+        partHeaders.forEach(hdr => {
+          hdr.style.display = visibleParts.has(hdr.dataset.partHeader) ? "" : "none";
+        });
+        filterStatus.textContent = visibleCount + " question" + (visibleCount > 1 ? "s" : "") + " affichée" + (visibleCount > 1 ? "s" : "");
+      }
+
+      function renderScore() {
+        let total = 0;
+        qCards.forEach(card => {
+          const pts = Number(card.dataset.pts || 0);
+          const cb = card.querySelector(".grade-check");
+          const checked = Boolean(scoreState[card.dataset.qid]);
+          cb.checked = checked;
+          card.classList.toggle("is-validated", checked);
+          if (checked) total += pts;
+        });
+        scoreValueEl.textContent = total + " / 20";
+        hudScoreFill.style.width = ((total / 20) * 100) + "%";
+        updateRing("ringScore", "kpiScore", total, 20);
+        applyDsFilter();
+      }
+
+      filterPills.forEach(pill => {
+        pill.addEventListener("click", () => {
+          activeFilter = pill.dataset.dsFilter;
+          filterPills.forEach(p => p.classList.toggle("active", p === pill));
+          applyDsFilter();
+        });
+      });
+
+      qCards.forEach(card => {
+        const btn = card.querySelector(".toggle-answer");
+        const ans = card.querySelector(".q-answer");
+        const cb = card.querySelector(".grade-check");
+
+        btn.addEventListener("click", () => {
+          const isOpen = ans.classList.toggle("open");
+          btn.textContent = isOpen ? "Masquer le corrigé" : "Voir le corrigé";
+        });
+
+        cb.addEventListener("change", () => {
+          scoreState[card.dataset.qid] = cb.checked;
+          saveMap(STORAGE_SCORE, scoreState);
+          renderScore();
+        });
+      });
+
+      document.getElementById("showAllAnswers").addEventListener("click", () => {
+        qCards.forEach(card => {
+          card.querySelector(".q-answer").classList.add("open");
+          card.querySelector(".toggle-answer").textContent = "Masquer le corrigé";
+        });
+      });
+
+      document.getElementById("hideAllAnswers").addEventListener("click", () => {
+        qCards.forEach(card => {
+          card.querySelector(".q-answer").classList.remove("open");
+          card.querySelector(".toggle-answer").textContent = "Voir le corrigé";
+        });
+      });
+
+      document.getElementById("resetScore").addEventListener("click", () => {
+        Object.keys(scoreState).forEach(k => delete scoreState[k]);
+        saveMap(STORAGE_SCORE, scoreState);
+        renderScore();
+      });
+
+      renderScore();
+
+      // 9. Plan 3h milestones
+      const planCards = Array.from(document.querySelectorAll(".plan-card[data-plan-id]"));
+      const planState = loadMap(STORAGE_PLAN);
+
+      function renderPlan() {
+        let done = 0;
+        planCards.forEach(card => {
+          const cb = card.querySelector(".plan-check");
+          const checked = Boolean(planState[card.dataset.planId]);
+          cb.checked = checked;
+          card.classList.toggle("is-done", checked);
+          if (checked) done++;
+        });
+        updateRing("ringPlan", "kpiPlan", done, planCards.length);
+      }
+
+      planCards.forEach(card => {
+        card.querySelector(".plan-check").addEventListener("change", e => {
+          planState[card.dataset.planId] = e.target.checked;
+          saveMap(STORAGE_PLAN, planState);
+          renderPlan();
+        });
+      });
+      renderPlan();
+
+      // 10. 30-minute DS Timer
+      const timerTile = document.getElementById("timerTile");
+      const timerDisplay = document.getElementById("timerDisplay");
+      const timerStartPause = document.getElementById("timerStartPause");
+      const timerReset = document.getElementById("timerReset");
+      let remainingSec = 30 * 60;
+      let timerInterval = null;
+
+      function renderTimer() {
+        const m = String(Math.floor(remainingSec / 60)).padStart(2, "0");
+        const s = String(remainingSec % 60).padStart(2, "0");
+        timerDisplay.textContent = m + ":" + s;
+      }
+
+      function stopTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        timerTile.classList.remove("running");
+        timerStartPause.textContent = "Démarrer";
+      }
+
+      timerStartPause.addEventListener("click", () => {
+        if (timerInterval) {
+          stopTimer();
+          return;
+        }
+        if (remainingSec <= 0) remainingSec = 30 * 60;
+        timerTile.classList.add("running");
+        timerStartPause.textContent = "Pause";
+        timerInterval = setInterval(() => {
+          remainingSec--;
+          renderTimer();
+          if (remainingSec <= 0) {
+            stopTimer();
+            timerDisplay.textContent = "00:00";
+          }
+        }, 1000);
+      });
+
+      timerReset.addEventListener("click", () => {
+        stopTimer();
+        remainingSec = 30 * 60;
+        renderTimer();
+      });
+
+      renderTimer();
+    })();
+  </script>
+</body>
+</html>
